@@ -3,39 +3,72 @@
 # dependencies
 node_modules/
 
+# env / secrets
+.env
+.env.*
+!.env.example
+
 # Expo
 .expo/
 dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Metro
+.metro-health-check*
+
+# debug / logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# macOS / OS
+.DS_Store
+Thumbs.db
+*.pem
+
+# typescript
+*.tsbuildinfo
+
+# signing / credentials
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
 *.mobileprovision
 
-# Metro
-.metro-health-check*
+# local IDE
+.idea/
+.vscode/
+*.swp
+*.swo
 
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
+# built APKs / local install artifacts (keep folder with .gitkeep)
+apk/*
+!apk/.gitkeep
+*.apk
+*.apk.idsig
+*.aab
 
-# macOS
-.DS_Store
-*.pem
+# iOS (generated / local)
+ios/
+*.xcuserdata
+*.xcworkspace
+!default.xcworkspace
+Pods/
 
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-# generated native folders
-/ios
-/android
+# Android — track project source, ignore build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+android/*.iml
+android/.idea/
+android/captures/
+android/.cxx/
+*.hprof
