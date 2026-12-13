@@ -1,13 +1,12 @@
 import { View, Image, TouchableOpacity, StyleSheet } from "react-native";
 import AbsherIcon from "./AbsherIcon";
 import { useLanguage } from "../i18n/LanguageContext";
-import { colors } from "../theme";
 
 type Props = {
   showSearch?: boolean;
   onSettings?: () => void;
   onLogout?: () => void;
-  /** Pin header outside ScrollView — adds status-bar padding + solid bg */
+  /** Pin header outside ScrollView */
   sticky?: boolean;
 };
 
@@ -20,7 +19,13 @@ export default function AppHeader({
   const { flipLayout } = useLanguage();
   return (
     <View style={[sticky ? styles.stickyWrap : null]}>
-      <View style={[styles.row, flipLayout && styles.rowReverse, !sticky && styles.rowSpaced]}>
+      <View
+        style={[
+          styles.row,
+          flipLayout && styles.rowReverse,
+          !sticky && styles.rowSpaced,
+        ]}
+      >
         <Image
           source={require("../../assets/brand/header_logo.png")}
           style={styles.headerLogo}
@@ -44,14 +49,11 @@ export default function AppHeader({
 
 const styles = StyleSheet.create({
   stickyWrap: {
-    paddingTop: 44,
+    // System already pads status bar (fitsSystemWindows) — keep header flush
+    paddingTop: 4,
     paddingHorizontal: 16,
-    paddingBottom: 10,
+    paddingBottom: 6,
     backgroundColor: "#F5F6F7",
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-    zIndex: 10,
-    elevation: 3,
   },
   row: {
     flexDirection: "row",

@@ -44,11 +44,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   top: {
-    paddingTop: 44,
+    paddingTop: 4,
     paddingHorizontal: 16,
-    backgroundColor: "#F7F7F9",
-    borderBottomWidth: 1,
-    borderBottomColor: "#EDEEF1",
+    backgroundColor: "#F5F6F7",
     paddingBottom: 14,
   },
   heading: {

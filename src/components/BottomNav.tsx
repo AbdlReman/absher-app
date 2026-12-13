@@ -56,10 +56,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    paddingTop: 10,
-    // Clear Android 3-button / gesture nav so labels are fully visible
-    paddingBottom: Platform.OS === "android" ? 52 : 16,
-    minHeight: Platform.OS === "android" ? 88 : 64,
+    paddingTop: 8,
+    // System already pads nav bar (fitsSystemWindows) — no extra gap
+    paddingBottom: Platform.OS === "android" ? 8 : 10,
   },
   item: {
     flex: 1,
