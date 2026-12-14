@@ -3,7 +3,8 @@ export const colors = {
   green: "#006C35",
   greenDark: "#005a2c",
   greenMuted: "#E8F3EC",
-  bg: "#F4F7F5",
+  /** Pale mint used on Absher home behind header + content */
+  bg: "#EEF2F0",
   white: "#FFFFFF",
   text: "#111827",
   textMuted: "#6B7280",

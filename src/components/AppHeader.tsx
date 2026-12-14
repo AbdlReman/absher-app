@@ -1,12 +1,13 @@
 import { View, Image, TouchableOpacity, StyleSheet } from "react-native";
 import AbsherIcon from "./AbsherIcon";
 import { useLanguage } from "../i18n/LanguageContext";
+import { colors } from "../theme";
 
 type Props = {
   showSearch?: boolean;
   onSettings?: () => void;
   onLogout?: () => void;
-  /** Pin header outside ScrollView */
+  /** Pin header outside ScrollView — blends with home mint bg (no border) */
   sticky?: boolean;
 };
 
@@ -32,15 +33,15 @@ export default function AppHeader({
           resizeMode="contain"
         />
         <View style={styles.actions}>
-          {showSearch ? <AbsherIcon name="search" size={26} /> : null}
+          {showSearch ? <AbsherIcon name="search" size={24} /> : null}
           <TouchableOpacity
             onPress={onSettings || onLogout}
             hitSlop={10}
             activeOpacity={0.7}
           >
-            <AbsherIcon name="settings" size={26} />
+            <AbsherIcon name="settings" size={24} />
           </TouchableOpacity>
-          <AbsherIcon name="bell" size={26} />
+          <AbsherIcon name="bell" size={24} />
         </View>
       </View>
     </View>
@@ -49,11 +50,11 @@ export default function AppHeader({
 
 const styles = StyleSheet.create({
   stickyWrap: {
-    // System already pads status bar (fitsSystemWindows) — keep header flush
-    paddingTop: 4,
+    // Same as screen bg — Absher home: no border, no shadow under header
+    backgroundColor: colors.bg,
     paddingHorizontal: 16,
-    paddingBottom: 6,
-    backgroundColor: "#F5F6F7",
+    paddingTop: 6,
+    paddingBottom: 8,
   },
   row: {
     flexDirection: "row",
@@ -67,12 +68,12 @@ const styles = StyleSheet.create({
     flexDirection: "row-reverse",
   },
   headerLogo: {
-    width: 150,
-    height: 48,
+    width: 148,
+    height: 42,
   },
   actions: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 16,
+    gap: 18,
   },
 });

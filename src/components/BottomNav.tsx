@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import AbsherIcon, { IconName } from "./AbsherIcon";
 import { colors } from "../theme";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -21,7 +21,6 @@ const TABS: { key: TabKey; labelKey: TranslationKey; icon: IconName }[] = [
 
 export default function BottomNav({ active, onChange }: Props) {
   const { t, flipLayout } = useLanguage();
-  // flipLayout keeps tab order correct whether native RTL is stuck or not
   const tabs = flipLayout ? [...TABS].reverse() : TABS;
 
   return (
@@ -38,9 +37,12 @@ export default function BottomNav({ active, onChange }: Props) {
             <AbsherIcon
               name={tab.icon}
               size={22}
-              style={{ opacity: isActive ? 1 : 0.45 }}
+              style={{ opacity: isActive ? 1 : 0.5 }}
             />
-            <Text style={[styles.label, isActive && styles.labelActive]}>
+            <Text
+              style={[styles.label, isActive && styles.labelActive]}
+              numberOfLines={1}
+            >
               {t(tab.labelKey)}
             </Text>
           </TouchableOpacity>
@@ -51,28 +53,27 @@ export default function BottomNav({ active, onChange }: Props) {
 }
 
 const styles = StyleSheet.create({
+  // Absher footer: white bar, thin top divider, tight to system nav
   bar: {
     flexDirection: "row",
     backgroundColor: colors.white,
     borderTopWidth: 1,
-    borderTopColor: colors.border,
+    borderTopColor: "#E6E8EB",
     paddingTop: 8,
-    // System already pads nav bar (fitsSystemWindows) — no extra gap
-    paddingBottom: Platform.OS === "android" ? 8 : 10,
+    paddingBottom: 8,
   },
   item: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "flex-start",
-    gap: 4,
-    paddingTop: 2,
+    justifyContent: "center",
+    gap: 3,
+    paddingVertical: 2,
   },
   label: {
     fontSize: 11,
     lineHeight: 14,
     color: colors.tabInactive,
     fontWeight: "500",
-    marginBottom: 2,
   },
   labelActive: {
     color: colors.green,

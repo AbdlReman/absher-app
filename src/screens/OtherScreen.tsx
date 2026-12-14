@@ -82,7 +82,7 @@ export default function OtherScreen({
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#F5F6F7" },
+  root: { flex: 1, backgroundColor: colors.bg },
   scroll: {
     paddingTop: 12,
     paddingHorizontal: 16,

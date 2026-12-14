@@ -226,7 +226,7 @@ export default function HomeScreen({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: "#F5F6F7",
+    backgroundColor: colors.bg,
   },
   rowReverse: {
     flexDirection: "row-reverse",
